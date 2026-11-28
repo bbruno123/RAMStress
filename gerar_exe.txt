@@ -1,0 +1,2 @@
+Gerar o exe com GCC:
+gcc ram_stress.c -o ram_stress.exe

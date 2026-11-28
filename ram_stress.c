@@ -4,7 +4,8 @@
 
 int main(void){
 
-    int *v, *aux, i=0, n;
+    int i=0;
+    long double *v, *aux;
 
     STARTUPINFO si = {0};
     PROCESS_INFORMATION pi;
@@ -17,10 +18,10 @@ int main(void){
         }
     }
 
-    v = (int *) calloc(1, sizeof(int));
+    v = (long double *) malloc(1 * sizeof(long double));
 
     while(1){
-        aux = (int *) realloc(v, i * sizeof(int));
+        aux = (long double *) realloc(v, i * sizeof(long double));
 
         if(aux == NULL){
             continue;
