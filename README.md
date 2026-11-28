@@ -60,9 +60,48 @@ MiB neste projeto representa $1024 \times 1024$ bytes. Portanto, um bloco declar
 
 ## Como compilar
 
-Os passos abaixo assumem Windows com MinGW/GCC instalado e disponível no `PATH`.
+### Pré-requisitos
 
-Abra um terminal PowerShell na pasta do projeto e execute:
+A compilação requer um compilador **GCC para Windows** instalado no computador, como uma distribuição baseada em MinGW-w64. Além disso, o executável `gcc` precisa estar configurado no `PATH` do Windows para que o terminal consiga encontrá-lo.
+
+O arquivo `gerar_exe.txt` contém um comando preparado especificamente para ser executado no **Windows PowerShell**. Não use CMD, Prompt de Comando ou outro terminal para executar o arquivo como se fosse um script; copie o comando mostrado abaixo no PowerShell ou abra o arquivo no editor para copiar seu conteúdo.
+
+Você pode confirmar que o GCC está disponível abrindo o PowerShell e executando:
+
+```powershell
+gcc --version
+```
+
+Se o PowerShell informar que `gcc` não foi reconhecido como comando, instale ou configure o GCC/MinGW-w64 e reinicie o terminal antes de continuar.
+
+### Usando o arquivo `gerar_exe.txt`
+
+Abra o **PowerShell** na pasta raiz do projeto. Por exemplo:
+
+```powershell
+cd "C:\caminho\para\RAMStress"
+```
+
+Depois, execute exatamente este comando, que também está registrado em `gerar_exe.txt`:
+
+```powershell
+New-Item -ItemType Directory -Force -Path .\Executaveis | Out-Null; gcc .\stress.c -o .\Executaveis\stress.exe; gcc .\ram_stress.c -o .\Executaveis\ram_stress.exe
+```
+
+As três partes desse comando fazem o seguinte:
+
+1. `New-Item -ItemType Directory -Force -Path .\Executaveis | Out-Null` cria a pasta `Executaveis` caso ela ainda não exista.
+2. `gcc .\stress.c -o .\Executaveis\stress.exe` compila `stress.c` e gera `Executaveis\stress.exe`.
+3. `gcc .\ram_stress.c -o .\Executaveis\ram_stress.exe` compila `ram_stress.c` e gera `Executaveis\ram_stress.exe`.
+
+Quando a compilação terminar sem mensagens de erro, os dois executáveis estarão em:
+
+```text
+Executaveis\stress.exe
+Executaveis\ram_stress.exe
+```
+
+Também é possível executar os três passos separadamente no PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force -Path .\Executaveis | Out-Null
@@ -70,21 +109,7 @@ gcc .\stress.c -o .\Executaveis\stress.exe
 gcc .\ram_stress.c -o .\Executaveis\ram_stress.exe
 ```
 
-O comando equivalente já registrado no arquivo `gerar_exe.txt` é:
-
-```plaintext
-New-Item -ItemType Directory -Force -Path .\Executaveis | Out-Null; gcc .\stress.c -o .\Executaveis\stress.exe; gcc .\ram_stress.c -o .\Executaveis\ram_stress.exe
-```
-
 É obrigatório manter `ram_stress.exe` e `stress.exe` na mesma pasta, pois o programa localiza o segundo executável usando o diretório em que foi iniciado.
-
-### Verificação opcional
-
-Você pode confirmar que o GCC está disponível com:
-
-```powershell
-gcc --version
-```
 
 ## Como executar com segurança
 
@@ -113,7 +138,7 @@ Memoria alocada e inicializada: 32 MiB
 
 ## Como interromper o teste
 
-A maneira mais simples de interromver o programa é fechar o console com `Ctrl+C`. Como a implementação cria processos filhos, também pode ser necessário encerrá-los manualmente no Gerenciador de Tarefas.
+A maneira mais simples de interromper o programa é fechar o console com `Ctrl+C`. Como a implementação cria processos filhos, também pode ser necessário encerrá-los manualmente no Gerenciador de Tarefas.
 
 Em uma máquina virtual, uma opção mais segura é usar um snapshot já preparado e restaurar a máquina após o teste. Não confie somente em `Ctrl+C` caso vários processos tenham sido criados.
 
