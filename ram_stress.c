@@ -3,7 +3,7 @@
 #include <string.h>
 #include <windows.h>
 
-#define TOTAL_PROCESSES 15
+#define TOTAL_PROCESSES 1
 #define ALLOCATION_CHUNK_MB 16
 
 int main(void){
@@ -41,7 +41,7 @@ int main(void){
     }
 
     printf("Iniciando processos a partir de: %s\n", stressPath);
-    for (int i = 1; i < TOTAL_PROCESSES; i++) {
+    for (int i = 0; i < TOTAL_PROCESSES; i++) {
         if (CreateProcessA(stressPath, NULL, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) {
             printf("Processo filho %d iniciado.\n", i);
             CloseHandle(pi.hThread);
