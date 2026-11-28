@@ -1,2 +1,2 @@
-Gerar o exe com GCC:
-gcc ram_stress.c -o ram_stress.exe
+Gerar exe de ram_stress.c e stress.c:
+New-Item -ItemType Directory -Force -Path .\Executaveis | Out-Null; gcc .\stress.c -o .\Executaveis\stress.exe; gcc .\ram_stress.c -o .\Executaveis\ram_stress.exe
