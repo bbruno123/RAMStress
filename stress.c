@@ -3,7 +3,6 @@
 #include <string.h>
 #include <windows.h>
 
-#define TOTAL_PROCESSES 15
 #define ALLOCATION_CHUNK_MB 16
 
 int main(void){

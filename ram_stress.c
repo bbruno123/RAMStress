@@ -3,7 +3,7 @@
 #include <string.h>
 #include <windows.h>
 
-#define TOTAL_PROCESSES 15
+#define TOTAL_PROCESSES 100
 #define ALLOCATION_CHUNK_MB 16
 
 int main(void){
@@ -54,9 +54,6 @@ int main(void){
 
     while (1) {
         size_t nextBytes = allocatedBytes + chunkBytes;
-        // if (nextBytes > maxBytes) {
-        //     nextBytes = maxBytes;
-        // }
 
         aux = (unsigned char *)realloc(v, nextBytes);
         if (aux == NULL) {
@@ -69,7 +66,4 @@ int main(void){
         allocatedBytes = nextBytes;
         printf("Memoria alocada e inicializada: %zu MiB\n", allocatedBytes / megabyte);
     }
-
-    // printf("Teste ativo. Pressione Ctrl+C para encerrar.\n");
-    // Sleep(INFINITE);
 }
