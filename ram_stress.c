@@ -4,7 +4,6 @@
 #include <windows.h>
 
 #define TOTAL_PROCESSES 15
-#define MEMORY_LIMIT_MB 256
 #define ALLOCATION_CHUNK_MB 16
 
 int main(void){
@@ -12,7 +11,6 @@ int main(void){
     unsigned char *v = NULL;
     unsigned char *aux;
     const size_t megabyte = 1024u * 1024u;
-    const size_t maxBytes = (size_t)MEMORY_LIMIT_MB * megabyte;
     const size_t chunkBytes = (size_t)ALLOCATION_CHUNK_MB * megabyte;
     size_t allocatedBytes = 0;
 
@@ -63,7 +61,7 @@ int main(void){
         aux = (unsigned char *)realloc(v, nextBytes);
         if (aux == NULL) {
             fprintf(stderr, "Alocacao falhou apos %zu MiB.\n", allocatedBytes / megabyte);
-            break;
+            continue;
         }
 
         v = aux;
@@ -72,6 +70,6 @@ int main(void){
         printf("Memoria alocada e inicializada: %zu MiB\n", allocatedBytes / megabyte);
     }
 
-    printf("Teste ativo. Pressione Ctrl+C para encerrar.\n");
-    Sleep(INFINITE);
+    // printf("Teste ativo. Pressione Ctrl+C para encerrar.\n");
+    // Sleep(INFINITE);
 }
